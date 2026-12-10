@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kurkuma Communication – Redesign-Konzept</title>
+<meta name="description" content="Redesign-Konzept (Demo) für die Website von Kurkuma Communication, Kommunikationsagentur in Lenzburg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident, warm agency website for Swiss KMU decision makers
+   IDEA   a spice blend: every client gets their own mix of Event, Digital, Kreation and Change
+   PICTURE a ceramic bowl seen from above, filled with four spice heaps that re-mix live for the visitor's need
+   COLOUR  turmeric yellow #FAAF3F fields (brand), ink #2A2B3C (brand), paprika, curry leaf and pepper as working colours
+   TYPE    Archivo expanded 800 display + Source Sans 3 text (continuity with today's body face)
+   LAYOUT  laptop: headline + mixer left, bowl right, on a full-bleed yellow band; phone: title, bowl, chips, recipe */
+:root{color-scheme:light;--tur:#FAAF3F;--tur-d:#E8962A;--tur-l:#FFF3DE;--ink:#2A2B3C;--ink-2:#4A4B5C;--mute:#6A6B78;--bg:#FFFFFF;--line:#E7E2D8;--pap:#D9502A;--leaf:#4F7F35;--pep:#2A2B3C;--r:14px;--sans:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,4.6vw,60px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink-2);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 17px/1.1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pap);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.arrow::after{content:"→";font-weight:700}
+
+/* demo bar + nav */
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:8px max(5vw,16px);display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.demo button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:3px 12px;font:600 14px/1.4 var(--sans);cursor:pointer}
+.demo button:hover{background:#fff;color:var(--ink)}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:72px;padding-inline:max(5vw,16px)}
+@media(min-width:1340px){.nav .wrap{padding-inline:0}}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo span{font-size:15px;color:var(--mute);margin-left:2px}
+.links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-weight:600;font-size:16px;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{border-color:var(--tur)}
+.nav .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.menu{display:none;background:none;border:2px solid var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:700 16px var(--sans);cursor:pointer}
+@media(max-width:900px){.links{display:none}.menu{display:inline-flex;align-items:center}.links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:72px;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}.links.open a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.nav .btn{display:none}.logo span{display:none}}
+
+/* hero */
+.hero{background:var(--tur);position:relative;overflow:hidden;padding-top:clamp(32px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"title pic" "mix pic";column-gap:clamp(24px,4vw,64px);row-gap:28px;align-items:start}
+.h-title{grid-area:title}
+.h-title .lead{color:var(--ink);margin-top:18px}
+.h-pic{grid-area:pic;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.h-mix{grid-area:mix}
+.bowl{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1}
+.bowl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bowl svg text{font:700 15px "Source Sans 3",system-ui,sans-serif;paint-order:stroke;stroke-width:3px;stroke-linejoin:round}
+.bowl-c{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
+.bowl-c div{width:26%;font-size:clamp(12px,1.2vw,14px);line-height:1.2;color:var(--mute)}
+.bowl-c b{display:block;color:var(--ink);font-family:Archivo,sans-serif;font-stretch:112%;font-size:clamp(14px,1.5vw,18px);letter-spacing:-.01em}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto;width:100%}
+.legend div{background:rgba(255,255,255,.55);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.25}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.legend b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.ask{font-weight:700;font-size:18px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px/1.2 var(--sans);cursor:pointer;transition:background .15s,color .15s}
+.chip:hover{background:rgba(255,255,255,.6)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.recipe{margin-top:18px;background:#fff;border-radius:var(--r);padding:22px 24px;box-shadow:0 1px 0 rgba(42,43,60,.08)}
+.recipe h3{font-size:20px;margin-bottom:12px}
+.recipe ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.recipe li{padding-left:24px;position:relative;font-size:16px;line-height:1.35}
+.recipe li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--tur))}
+.recipe .ref{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+.recipe .ref b{color:var(--ink)}
+.recipe .row{display:flex;flex-wrap:wrap;gap:10px}
+.recipe .btn{min-height:46px}
+
+/* proof */
+.proof{padding-block:36px;border-bottom:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 64px;align-items:center}
+.facts{display:flex;gap:36px}
+.facts div{font-size:14px;line-height:1.25;color:var(--mute);max-width:12ch}
+.facts b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:36px;letter-spacing:-.02em;color:var(--ink);line-height:1.05;white-space:nowrap}
+.clients p{font-size:14px;color:var(--mute);margin-bottom:8px}
+.clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.clients li{font-family:Archivo,sans-serif;font-stretch:105%;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap}
+
+/* sections */
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--ink-2);font-size:18px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.ph{position:relative;aspect-ratio:16/10;background:var(--c);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:14px;bottom:12px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.ph span i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card ul{margin:0;padding-left:18px;font-size:16px;line-height:1.4;display:grid;gap:6px}
+.card ul li::marker{color:var(--c)}
+.fit{font-size:15px;color:var(--mute);margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.more{font-weight:700;text-decoration:none;font-size:16px}
+.more:hover{text-decoration:underline}
+
+.refs{background:var(--tur-l)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.case{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.case .ph{aspect-ratio:4/3}
+.case .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case .meta{font-size:14px;color:var(--mute)}
+.case p{font-size:16px;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.more-refs{margin-top:28px;background:#fff;border-radius:var(--r);padding:8px 22px}
+.more-refs .r{display:grid;grid-template-columns:4.5em minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.more-refs .r:last-child{border-bottom:0}
+.more-refs .y{font-variant-numeric:tabular-nums;color:var(--mute)}
+.more-refs .n{font-weight:700}
+.more-refs .d{color:var(--ink-2)}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.dot i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;list-style:none;margin:0;padding:0}
+.steps::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:4px;background:repeating-linear-gradient(90deg,var(--tur) 0 14px,transparent 14px 22px)}
+.steps li{position:relative}
+.steps .ic{width:58px;height:58px;border-radius:50%;background:var(--tur);display:grid;place-items:center;margin-bottom:16px;position:relative;border:4px solid #fff}
+.steps .ic svg{width:28px;height:28px}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:16px;color:var(--ink-2);line-height:1.45}
+.steps small{display:block;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink)}
+
+.team{background:var(--ink);color:#fff}
+.team .sec-head p{color:rgba(255,255,255,.78)}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.person{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px}
+.who{display:flex;gap:16px;align-items:center}
+.av{width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:26px;color:var(--ink);background:var(--tur)}
+.who h3{font-size:22px}
+.who p{font-size:15px;color:rgba(255,255,255,.72);margin-top:4px}
+.person > p{font-size:16px;line-height:1.5;color:rgba(255,255,255,.88)}
+.person ul{margin:0;padding-left:18px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.78);display:grid;gap:4px}
+.person ul li::marker{color:var(--tur)}
+.reach{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}
+.reach a{color:var(--tur);text-decoration:none;font-weight:600;white-space:nowrap}
+.reach a:hover{text-decoration:underline}
+
+.know{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px}
+.kafi,.book{border-radius:var(--r);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.kafi{background:var(--tur-l);display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px 28px;align-items:center}
+.kafi .txt{display:flex;flex-direction:column;gap:14px}
+.kafi form{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.kafi input{flex:1 1 220px}
+.book{border:1px solid var(--line)}
+.book .cover{width:96px;aspect-ratio:3/4;border-radius:4px 8px 8px 4px;background:var(--ink);color:var(--tur);display:flex;flex-direction:column;justify-content:space-between;padding:10px;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:13px;line-height:1.05;box-shadow:inset 6px 0 0 rgba(255,255,255,.12)}
+.book .cover small{font:600 9px/1.2 "Source Sans 3",sans-serif;color:#fff}
+.book-row{display:flex;gap:20px;align-items:center}
+.book p,.kafi p{font-size:16px;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--tur)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.direct{display:grid;gap:14px;margin-top:28px}
+.direct a,.direct div{display:flex;gap:14px;align-items:center;text-decoration:none;background:rgba(255,255,255,.55);border-radius:12px;padding:12px 16px;font-size:16px}
+.direct a:hover{background:#fff}
+.direct svg{width:22px;height:22px;flex:none}
+.direct b{white-space:nowrap}
+form.lead-form{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label,.lbl{font-weight:700;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid #C9C4BA;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #C9C4BA;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:15px}
+.radios input{width:auto;min-height:0;margin:0;accent-color:var(--ink)}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.send p{font-size:14px;color:var(--mute);flex:1 1 220px}
+.ok{grid-column:1/-1;background:var(--tur-l);border-radius:10px;padding:14px 16px;font-weight:600;display:none}
+.ok.show{display:block}
+
+footer{background:var(--ink);color:rgba(255,255,255,.8);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{color:#fff;font-size:15px;margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--tur)}
+footer .logo b,footer .logo span{color:#fff}
+.legal{max-width:1240px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+dialog{max-width:680px;width:calc(100% - 32px);border:0;border-radius:var(--r);padding:0;color:var(--ink)}
+dialog::backdrop{background:rgba(42,43,60,.6)}
+dialog .in{padding:28px clamp(20px,4vw,36px)}
+dialog h2{font-size:30px;margin-bottom:6px}
+dialog ol{padding-left:22px;display:grid;gap:10px;font-size:16px;line-height:1.45;margin:18px 0}
+dialog ol b{display:block}
+dialog .btn{margin-top:4px}
+
+@media(max-width:1080px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.proof .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "pic" "mix"}
+.bowl{max-width:400px}
+.sec-head{grid-template-columns:minmax(0,1fr)}
+.cases,.people{grid-template-columns:minmax(0,1fr)}
+.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.case .ph{aspect-ratio:auto;min-height:220px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+.steps::before{display:none}
+.know,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.svc,.steps{grid-template-columns:minmax(0,1fr)}
+.case{display:flex}
+.case .ph{aspect-ratio:16/10;min-height:0}
+.recipe ul{grid-template-columns:minmax(0,1fr)}
+.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts{gap:20px;flex-wrap:wrap}
+.facts b{font-size:30px}
+.more-refs .r{grid-template-columns:3.5em minmax(0,1fr);gap:4px 12px}
+.more-refs .d{grid-column:2}
+.more-refs .dot{grid-column:2}
+.kafi{grid-template-columns:minmax(0,1fr)}
+.kafi svg{display:none}
+form.lead-form{grid-template-columns:minmax(0,1fr)}
+footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note">Redesign-Konzept (Demo) – kein offizieller Auftritt von Kurkuma Communication. <button type="button" id="whatsNew">Was ist neu?</button></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kurkuma Communication, zur Startseite">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FAAF3F"/><path d="M11 27c5-1 9-5 11-11 1-3 4-5 7-4-2 1-3 3-3 5-1 6-7 11-15 10z" fill="#2A2B3C"/><circle cx="27.5" cy="12.5" r="2.2" fill="#2A2B3C"/></svg>
+      <b>Kurkuma</b><span>Communication</span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#referenzen">Referenzen</a></li>
+      <li><a href="#vorgehen">Vorgehen</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menü</button>
+    <a class="btn" href="#kontakt">Erstgespräch</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="h-title">
+      <h1 id="h1">Kommunikation, die bei deinen Leuten ankommt.</h1>
+      <p class="lead">Wir sind Kurkuma Communication aus Lenzburg: PR, Marketing, Events und Change-Kommunikation für KMU, Vereine und Veranstalter. Du arbeitest direkt mit den Inhabern, von der Strategie bis zur Umsetzung.</p>
+    </div>
+
+    <div class="h-pic">
+      <div class="bowl" id="bowl">
+        <svg viewBox="0 0 440 440" role="img" aria-labelledby="bowlT"><title id="bowlT">Gewürzschale mit der empfohlenen Mischung aus Event, Digital, Kreation und Change</title></svg>
+        <div class="bowl-c" aria-hidden="true"><div>Deine Mischung<b id="bowlLabel">Event</b></div></div>
+      </div>
+      <div class="legend" id="legend" aria-live="polite"></div>
+    </div>
+
+    <div class="h-mix">
+      <p class="ask" id="ask">Was steht bei dir an?</p>
+      <div class="chips" role="group" aria-labelledby="ask" id="chips"></div>
+      <div class="recipe" id="recipe" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof band" aria-label="Kunden und Fakten">
+  <div class="wrap">
+    <div class="facts">
+      <div><b>50+</b>Jahre Eventerfahrung im Team</div>
+      <div><b>4</b>Disziplinen aus einer Hand</div>
+      <div><b>2</b>Sprachen: Deutsch und Englisch</div>
+    </div>
+    <div class="clients">
+      <p>Kommunikation und Events, unter anderem für</p>
+      <ul>
+        <li>Coop Familienwanderung</li><li>Sonova / Phonak</li><li>Arosa ClassicCar</li><li>Stadtfaescht Opfikon</li><li>FORTYSEVEN Baden</li><li>aufwind Lenzburg</li><li>Architekten Gruppe Olten</li><li>Zuckermühle Rupperswil</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="leistungen" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-svc">Vier Gewürze. Eine Mischung, die zu dir passt.</h2>
+      <p>Die meisten Projekte brauchen mehr als eine Disziplin. Darum planen wir Event, Digital, Kreation und Change zusammen und du hast eine Ansprechperson statt vier Agenturen.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="refs band" id="referenzen" aria-labelledby="h-ref">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-ref">Projekte, die man sieht und hört.</h2>
+      <p>Vom Stadtfest bis zum Rebranding: eine Auswahl aus den letzten Jahren, mit dem, was wir konkret gemacht haben.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+    <div class="more-refs" id="moreRefs"></div>
+  </div>
+</section>
+
+<section class="band" id="vorgehen" aria-labelledby="h-step">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-step">So arbeiten wir zusammen.</h2>
+      <p>Klare Schritte, feste Ansprechpersonen und eine Offerte, bevor etwas passiert. Du weisst jederzeit, wo dein Projekt steht.</p>
+    </div>
+    <ol class="steps">
+      <li><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 11h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z" fill="none" stroke="#2A2B3C" stroke-width="2.4"/><path d="M19 13h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#2A2B3C" stroke-width="2.4"/><path d="M10 4c-1 2 1 3 0 5M14 4c-1 2 1 3 0 5" stroke="#2A2B3C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><h3>Kafi-Gespräch</h3><p>Du erzählst, was ansteht. Wir hören zu, stellen Fragen und sagen ehrlich, ob und wie wir helfen können.</p><small>Unverbindlich, in Lenzburg oder per Video</small></li>
+      <li><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="3" width="16" height="22" rx="2" fill="none" stroke="#2A2B3C" stroke-width="2.4"/><path d="M10 9h8M10 13h8M10 17h5" stroke="#2A2B3C" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Rezept</h3><p>Wir analysieren deinen Auftritt und deine Zielgruppen und schlagen eine Strategie mit Massnahmen, Zeitplan und Budget vor.</p><small>Konzept mit transparenter Offerte</small></li>
+      <li><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 13h20l-2 9a3 3 0 0 1-3 2H9a3 3 0 0 1-3-2z" fill="none" stroke="#2A2B3C" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 13h24" stroke="#2A2B3C" stroke-width="2.4" stroke-linecap="round"/><path d="M10 9c0-2 2-2 2-4M16 9c0-2 2-2 2-4" stroke="#2A2B3C" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><h3>Umsetzung</h3><p>Wir texten, gestalten, programmieren und organisieren. Bei Events führen wir Regie vor Ort.</p><small>Feste Ansprechperson von A bis Z</small></li>
+      <li><div class="ic"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22V12M11 22V6M18 22v-7M25 22V9" stroke="#2A2B3C" stroke-width="2.6" stroke-linecap="round"/></svg></div><h3>Abschmecken</h3><p>Was hat gewirkt, was nicht? Wir werten aus, berichten offen und planen mit dir die nächsten Schritte.</p><small>Reporting und Learnings</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="team band" id="team" aria-labelledby="h-team">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-team">Du arbeitest direkt mit uns.</h2>
+      <p>Keine Weiterreichung an Junior-Teams: Die Menschen, die dich beraten, setzen dein Projekt auch um. Gemeinsam bringen wir Agentur- und Kundenerfahrung aus PR, Journalismus, Marketing und Eventmanagement mit.</p>
+    </div>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-know">
+  <div class="wrap know">
+    <div class="kafi">
+      <div class="txt">
+        <h2 id="h-know">Kurkuma Kafi</h2>
+        <p>Unsere Workshop-Serie rund um Kommunikation: mehrmals im Jahr, kompakt und praxisnah, zu Themen wie Social Media, Medienarbeit oder interne Kommunikation. Trag dich ein, dann erfährst du die nächsten Daten zuerst.</p>
+        <form id="kafiForm" novalidate>
+          <label class="sr" for="kafiMail" style="position:absolute;left:-9999px">E-Mail für Workshop-Daten</label>
+          <input id="kafiMail" type="email" placeholder="deine@firma.ch" autocomplete="email">
+          <button class="btn" type="submit">Daten erhalten</button>
+        </form>
+        <p id="kafiOk" class="ok" role="status">Demo: In der echten Website käme jetzt die Bestätigung per E-Mail.</p>
+      </div>
+      <svg viewBox="0 0 150 150" aria-hidden="true"><ellipse cx="75" cy="128" rx="60" ry="10" fill="#E8D7B8"/><path d="M28 60h80v34a32 32 0 0 1-32 32h-16a32 32 0 0 1-32-32z" fill="#FAAF3F"/><path d="M108 70h8a16 16 0 0 1 0 32h-10" fill="none" stroke="#FAAF3F" stroke-width="9"/><ellipse cx="68" cy="60" rx="40" ry="8" fill="#B5651D"/><path d="M50 44c-6-10 6-14 0-26M70 44c-6-10 6-14 0-26M90 44c-6-10 6-14 0-26" stroke="#2A2B3C" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/></svg>
+    </div>
+    <div class="book">
+      <div class="book-row">
+        <div class="cover" aria-hidden="true">Der perfekte Event<small>Versus Verlag Zürich</small></div>
+        <div>
+          <h3>Wir haben das Buch dazu geschrieben.</h3>
+        </div>
+      </div>
+      <p>Simon Huwiler und Markus Markwalder sind Co-Autoren von «Der perfekte Event» (Versus Verlag, Zürich). Dieses Wissen steckt in jedem Anlass, den wir mit dir planen.</p>
+      <a class="more arrow" href="#kontakt">Event mit uns planen </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="kontakt" aria-labelledby="h-con">
+  <div class="wrap">
+    <div>
+      <h2 id="h-con">Erzähl uns, was ansteht.</h2>
+      <p class="lead" style="color:var(--ink);margin-top:16px">Wir melden uns innert eines Arbeitstages und vereinbaren ein unverbindliches Kafi-Gespräch. Lieber direkt? Ruf an oder schreib auf WhatsApp.</p>
+      <div class="direct">
+        <a href="tel:+41795685488"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2 1.5a11 11 0 0 0 5.9 5.9l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5a2 2 0 0 1 2-2z" fill="#2A2B3C"/></svg><span>Bettina Pfiffner <b>079 568 54 88</b></span></a>
+        <a href="tel:+41797078180"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2 1.5a11 11 0 0 0 5.9 5.9l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5a2 2 0 0 1 2-2z" fill="#2A2B3C"/></svg><span>Simon Huwiler <b>079 707 81 80</b></span></a>
+        <a href="mailto:info@kurcom.ch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="#2A2B3C" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="#2A2B3C" stroke-width="2"/></svg><b>info@kurcom.ch</b></a>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="#2A2B3C" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="#2A2B3C"/></svg><span>Bollbergstrasse 6, 5600 Lenzburg · zwischen Aarau und Zürich</span></div>
+      </div>
+    </div>
+
+    <form class="lead-form" id="leadForm" novalidate>
+      <div class="f full">
+        <label for="topic">Worum geht es?</label>
+        <select id="topic" name="topic">
+          <option value="event">Wir planen einen Event</option>
+          <option value="sicht">Wir wollen sichtbarer werden</option>
+          <option value="auftritt">Wir brauchen einen neuen Auftritt</option>
+          <option value="change">Wir verändern uns intern</option>
+          <option value="anderes">Etwas anderes</option>
+        </select>
+      </div>
+      <div class="f"><label for="fname">Vor- und Nachname</label><input id="fname" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="firm">Firma / Organisation <small>(optional)</small></label><input id="firm" name="firm" autocomplete="organization"></div>
+      <div class="f"><label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="tel">Telefon <small>(optional)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+      <div class="f full"><label for="msg">Deine Nachricht</label><textarea id="msg" name="msg" placeholder="Zum Beispiel: Jubiläum im Juni 2027, rund 300 Gäste, Budget noch offen."></textarea></div>
+      <div class="f full">
+        <span class="lbl" id="cbLbl">Wann passt ein Rückruf?</span>
+        <div class="radios" role="radiogroup" aria-labelledby="cbLbl">
+          <label><input type="radio" name="cb" value="vm" checked> Vormittag</label>
+          <label><input type="radio" name="cb" value="nm"> Nachmittag</label>
+          <label><input type="radio" name="cb" value="mail"> Lieber per E-Mail</label>
+        </div>
+      </div>
+      <div class="send">
+        <button class="btn arrow" type="submit">Anfrage senden </button>
+        <p>Mit dem Absenden akzeptierst du unsere Datenschutzerklärung. Deine Angaben verwenden wir nur für deine Anfrage.</p>
+      </div>
+      <p class="ok" id="formOk" role="status">Demo: In dieser Konzept-Version werden keine Daten versendet.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" aria-label="Kurkuma Communication, nach oben">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FAAF3F"/><path d="M11 27c5-1 9-5 11-11 1-3 4-5 7-4-2 1-3 3-3 5-1 6-7 11-15 10z" fill="#2A2B3C"/><circle cx="27.5" cy="12.5" r="2.2" fill="#2A2B3C"/></svg>
+        <b>Kurkuma</b><span>Communication</span>
+      </a>
+      <p style="margin-top:14px;max-width:34ch">Agentur für Corporate Communication, PR, Marketing, Events und Change Management. Bollbergstrasse 6, 5600 Lenzburg.</p>
+    </div>
+    <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Event</a></li><li><a href="#leistungen">Digital</a></li><li><a href="#leistungen">Kreation</a></li><li><a href="#leistungen">Change Management</a></li></ul></div>
+    <div><h4>Agentur</h4><ul><li><a href="#referenzen">Referenzen</a></li><li><a href="#team">Team</a></li><li><a href="#vorgehen">Vorgehen</a></li><li><a href="#h-know">Kurkuma Kafi</a></li></ul></div>
+    <div><h4>Folge uns</h4><ul><li><a href="https://linkedin.com/company/19208578" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://instagram.com/kurcom.ch" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://facebook.com/Kurkuma-Communications-562629527595308" rel="noopener" target="_blank">Facebook</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Kurkuma Communication</span><span><a href="#top">Impressum</a> · <a href="#top">Datenschutz</a> · <a href="#top">AGB</a></span></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="in">
+    <h2 id="dlgT">Was ist neu gegenüber kurcom.ch?</h2>
+    <p style="color:var(--mute)">Ziel: Aus Besuchenden schneller Anfragen machen. Die wichtigsten Änderungen:</p>
+    <ol>
+      <li><b>Klare Botschaft im ersten Screen.</b>Was, für wen, wo, in einem Satz, statt nur «Die perfekte Würze».</li>
+      <li><b>Gewürzmischer als Einstieg.</b>Besuchende wählen ihr Anliegen und sehen sofort die passenden Leistungen, eine Referenz und den nächsten Schritt.</li>
+      <li><b>Referenzen nach vorne.</b>Coop, Sonova, Arosa ClassicCar und Co. stehen gleich unter dem Hero, statt versteckt in Blogposts auf Unterseiten.</li>
+      <li><b>Leistungen als Nutzen.</b>Pro Disziplin: was du bekommst und wann es passt, statt SEO-Fliesstext.</li>
+      <li><b>Ablauf und Personen sichtbar.</b>Vier Schritte und direkte Telefonnummern der Inhaber senken die Hemmschwelle für KMU.</li>
+      <li><b>Bessere Kontaktaufnahme.</b>Anliegen vorausgefüllt, Telefon optional, Rückrufwunsch, Antwortversprechen. Kurkuma Kafi und das Buch «Der perfekte Event» als Vertrauensbeweise (der Workshop-Link ist heute ein 404).</li>
+    </ol>
+    <p style="font-size:14px;color:var(--mute)">Hinweis: Bilder werden von der heutigen Website geladen. Texte basieren auf kurcom.ch, Zahlen der Mischung sind Beispiele. Kundenstimmen sollten als nächstes echt eingeholt werden.</p>
+    <button class="btn" type="button" id="dlgClose">Schliessen</button>
+  </div>
+</dialog>
+
+<script>
+{
+const IMG='https://irp.cdn-website.com/f5643e5d/dms3rep/multi/opt/';
+const SP={
+  event:{n:'Event',c:'#F39C1F',t:'#2A2B3C'},
+  digital:{n:'Digital',c:'#D9502A',t:'#fff'},
+  kreation:{n:'Kreation',c:'#4F7F35',t:'#fff'},
+  change:{n:'Change',c:'#2A2B3C',t:'#fff'}
+};
+const ORDER=['event','digital','kreation','change'];
+const NEEDS=[
+  {id:'event',chip:'Event planen',label:'Event',mix:{event:50,digital:25,kreation:20,change:5},
+   items:[['event','Konzept, Drehbuch und Regie vor Ort'],['event','Bewilligungen, Signaletik, Sicherheit'],['digital','Eventmarketing und Social Media'],['kreation','Logo, Plakate und Programmflyer']],
+   ref:['Stadtfaescht Opfikon','Logo, Event-Website, Brückenwerbung, Plakate und Social Media aus einer Hand.']},
+  {id:'sicht',chip:'Sichtbarer werden',label:'Sichtbarkeit',mix:{event:10,digital:45,kreation:30,change:15},
+   items:[['kreation','Kommunikationsstrategie für deine Zielgruppen'],['digital','Website, die Anfragen bringt'],['digital','Social Media und Newsletter'],['kreation','Medienarbeit und PR-Texte']],
+   ref:['Coop Familienwanderung','Gesamtkommunikation mit Social Media in drei Sprachen, Direktmailings und Plakatkampagne.']},
+  {id:'auftritt',chip:'Neuer Auftritt',label:'Auftritt',mix:{event:5,digital:30,kreation:55,change:10},
+   items:[['kreation','Analyse deines Gesamtauftritts'],['kreation','Name, Logo und Corporate Design'],['kreation','Vorlagen, Drucksachen, Inserate'],['digital','Neue Website mit einfachem CMS']],
+   ref:['aufwind Lenzburg','Neuer Name, Logo, Farbwelt und Website mit automatisierter Anmeldung.']},
+  {id:'change',chip:'Veränderung begleiten',label:'Veränderung',mix:{event:10,digital:20,kreation:15,change:55},
+   items:[['change','Kommunikationsstrategie für den Change'],['change','Coaching für Kader und Teamleitungen'],['digital','Intranet und interne Kanäle'],['change','Monitoring und Feedbackschlaufen']],
+   ref:['Organisational Change Management','Transparenz schaffen, Widerstände abbauen, Vertrauen in die Führung stärken.']}
+];
+
+/* ---------- bowl ---------- */
+const svg=document.querySelector('#bowl svg');
+const C=220,R1=64,R2=160;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let specks='';
+for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,d=C*(.92+rnd()*.12),x=C+Math.cos(a)*d,y=C+Math.sin(a)*d*.98,r=1+rnd()*2.6;specks+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#D9822B" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`}
+let grain='';
+for(let i=0;i<26;i++){grain+=`<circle cx="${(rnd()*18).toFixed(1)}" cy="${(rnd()*18).toFixed(1)}" r="${(.5+rnd()*1.1).toFixed(1)}" fill="${rnd()>.5?'#000':'#fff'}" opacity="${(.10+rnd()*.18).toFixed(2)}"/>`}
+svg.insertAdjacentHTML('beforeend',`
+<defs>
+ <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">${grain}</pattern>
+ <radialGradient id="glaze" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#F1E6D2"/></radialGradient>
+</defs>
+<g>${specks}</g>
+<ellipse cx="${C+16}" cy="${C+18}" rx="196" ry="196" fill="#E39424"/>
+<circle cx="${C}" cy="${C}" r="196" fill="#fff"/>
+<circle cx="${C}" cy="${C}" r="180" fill="url(#glaze)"/>
+<circle cx="${C}" cy="${C}" r="180" fill="none" stroke="#E6D6BA" stroke-width="2"/>
+<g id="heaps"></g>
+<circle cx="${C}" cy="${C}" r="${R2}" fill="url(#grain)" pointer-events="none" id="grainRing"/>
+<circle cx="${C}" cy="${C}" r="${R1}" fill="#fff"/>
+<circle cx="${C}" cy="${C}" r="${R1}" fill="none" stroke="#E6D6BA" stroke-width="2"/>
+<g id="labels"></g>
+<g transform="translate(352 352) rotate(38)"><rect x="-6" y="-6" width="96" height="14" rx="7" fill="#B9824A"/><rect x="-6" y="-6" width="96" height="5" rx="2.5" fill="#D29A5E"/><ellipse cx="-30" cy="1" rx="30" ry="19" fill="#B9824A"/><ellipse cx="-30" cy="0" rx="23" ry="13" fill="#F39C1F"/><ellipse cx="-30" cy="0" rx="23" ry="13" fill="url(#grain)"/></g>
+`);
+const heaps=svg.querySelector('#heaps'),labels=svg.querySelector('#labels');
+const pt=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+function arc(a0,a1){
+  if(a1-a0<.002)return'';
+  const large=a1-a0>Math.PI?1:0;
+  const [x0,y0]=pt(R2,a0),[x1,y1]=pt(R2,a1),[x2,y2]=pt(R1,a1),[x3,y3]=pt(R1,a0);
+  return`M${x0} ${y0}A${R2} ${R2} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${R1} ${R1} 0 ${large} 0 ${x3} ${y3}Z`;
+}
+let cur={event:25,digital:25,kreation:25,change:25};
+function drawBowl(m){
+  let a=-Math.PI/2,h='',l='';
+  ORDER.forEach(k=>{
+    const sweep=m[k]/100*Math.PI*2,a1=a+sweep;
+    h+=`<path d="${arc(a,a1)}" fill="${SP[k].c}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+    if(m[k]>=9){const [x,y]=pt((R1+R2)/2,a+sweep/2);
+      l+=`<text x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="middle" fill="${SP[k].t}" stroke="${SP[k].c}">${SP[k].n}</text><text x="${x.toFixed(1)}" y="${(y+16).toFixed(1)}" text-anchor="middle" fill="${SP[k].t}" stroke="${SP[k].c}" style="font-size:14px;font-weight:600">${Math.round(m[k])} %</text>`;}
+    a=a1;
+  });
+  heaps.innerHTML=h;labels.innerHTML=l;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf=0;
+function mixTo(target){
+  cancelAnimationFrame(raf);
+  if(reduce){cur={...target};drawBowl(cur);return}
+  const from={...cur},t0=performance.now(),D=650;
+  const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);
+    ORDER.forEach(k=>cur[k]=from[k]+(target[k]-from[k])*e);drawBowl(cur);
+    if(p<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+
+/* ---------- mixer UI ---------- */
+const chips=document.getElementById('chips'),recipe=document.getElementById('recipe'),legend=document.getElementById('legend');
+chips.innerHTML=NEEDS.map(n=>`<button type="button" class="chip" data-id="${n.id}" aria-pressed="false">${n.chip}</button>`).join('');
+function choose(id){
+  const n=NEEDS.find(x=>x.id===id);
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  document.getElementById('bowlLabel').textContent=n.label;
+  legend.innerHTML=ORDER.map(k=>`<div><i style="background:${SP[k].c}"></i>${SP[k].n}<b>${n.mix[k]} %</b></div>`).join('');
+  recipe.innerHTML=`<h3>Deine Mischung: ${n.label}</h3>
+    <ul>${n.items.map(([k,t])=>`<li style="--c:${SP[k].c}">${t}</li>`).join('')}</ul>
+    <p class="ref">Schon gekocht: <b>${n.ref[0]}</b>. ${n.ref[1]}</p>
+    <div class="row"><a class="btn arrow" href="#kontakt" data-topic="${n.id}">Diese Mischung besprechen </a><a class="btn ghost" href="#leistungen">Alle Leistungen</a></div>`;
+  mixTo(n.mix);
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)choose(b.dataset.id)});
+recipe.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a)document.getElementById('topic').value=a.dataset.topic});
+drawBowl(cur);choose('event');
+
+/* ---------- services ---------- */
+const SVC=[
+  {k:'event',img:'shutterstock_2584220671-1920w.jpg',h:'Event',p:'Vom Drehbuch bis zum Applaus.',li:['Konzept, Drehbuch und Regie vor Ort','Bewilligungen, Signaletik, Sicherheitskonzept','Eventmarketing, damit die Vorfreude wächst','Reporting und Nachbearbeitung'],fit:'Passt für Firmenanlässe, Jubiläen, Stadtfeste und Publikumsevents.'},
+  {k:'digital',img:'shutterstock_2584140371-1920w.jpg',h:'Digital',p:'Kanäle, die Anfragen bringen.',li:['Websites mit CMS, das du selbst pflegst','Social-Media-Strategie und Ads','Newsletter, die gelesen werden','Intranet für die interne Kommunikation'],fit:'Passt, wenn deine Website veraltet ist oder Social Media nebenher läuft.'},
+  {k:'kreation',img:'shutterstock_2584139575-1920w.jpg',h:'Kreation',p:'Ein Auftritt, auf den dein Team stolz ist.',li:['Analyse und Kommunikationsstrategie','Name, Logo und Corporate Design','Drucksachen, Inserate, Vorlagen','Texte, Fotos und Videos auf Deutsch und Englisch'],fit:'Passt für Startups, Rebrandings und Vereine mit neuem Kurs.'},
+  {k:'change',img:'shutterstock_2010598244-Kopi-1920w.jpg',h:'Change',p:'Veränderung, die alle mittragen.',li:['Kommunikationsstrategie für den Wandel','Coaching für Kader und Teamleitungen','Botschaften, Kanäle und Dialogformate','Monitoring und Feedbackschlaufen'],fit:'Passt bei Reorganisation, neuer Strategie oder neuen Tools.'}
+];
+document.getElementById('svc').innerHTML=SVC.map(s=>`<article class="card" style="--c:${SP[s.k].c}">
+  <div class="ph"><img src="${IMG+s.img}" alt="" loading="lazy" onerror="this.remove()"><span><i></i>${s.h}</span></div>
+  <div class="body"><h3>${s.p}</h3><ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul><p class="fit">${s.fit}</p><a class="more arrow" href="#kontakt" data-topic="${s.k==='digital'?'sicht':s.k==='kreation'?'auftritt':s.k}">Anfragen </a></div>
+</article>`).join('');
+
+/* ---------- references ---------- */
+const CASES=[
+  {k:'event',img:'F12_Orange_01-1920w.jpg',c:'Stadt Opfikon',y:'2023',h:'Stadtfaescht Opfikon',p:'Ein Stadtfest unter dem Motto «Miteinander. Kulturen. Erleben.» brauchte einen Auftritt, der die ganze Stadt erreicht.',t:['Logo & Auftritt','Event-Website','Brückenwerbung','Plakate & Busse','Social Media']},
+  {k:'digital',img:'CFW_2022_Solothurn+%2859%29-1920w.jpg',c:'Coop',y:'2022–2023',h:'Coop Familienwanderung',p:'Rätselwanderungen für Familien quer durch die Schweiz. Wir übernahmen die Gesamtkommunikation.',t:['Social Media in 3 Sprachen','Fotoshootings & Video','Direktmailings','Plakatkampagne']},
+  {k:'kreation',img:'aufwind_icon-1920w.png',c:'Kulturgesellschaft Lenzburg',y:'2026',h:'aufwind Lenzburg',p:'Aus der Kulturgesellschaft wurde «aufwind»: neuer Name, neue Bildmarke und ein Webauftritt mit automatisierter Anmeldung.',t:['Naming','Logo & Corporate Design','Website','Flyer']}
+];
+document.getElementById('cases').innerHTML=CASES.map(c=>`<article class="case">
+  <div class="ph" style="--c:${SP[c.k].c}"><img src="${IMG+c.img}" alt="" loading="lazy" onerror="this.remove()" ${c.img.endsWith('.png')?'style="object-fit:contain;background:#fff;padding:12%"':''}><span><i></i>${SP[c.k].n}</span></div>
+  <div class="body"><p class="meta">${c.c} · ${c.y}</p><h3>${c.h}</h3><p>${c.p}</p><div class="tags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></div>
+</article>`).join('');
+const MORE=[
+  ['2025','Zuckermühle Rupperswil','Inserat im Skribble-Stil','kreation'],
+  ['2024','Sonova / Phonak','Fotoshootings für die globale Kampagne','kreation'],
+  ['2024','Topshelf Night, Schloss Lenzburg','Kommunikation für die erste Austragung','event'],
+  ['2024','Architekten Gruppe Olten','Logo, Briefschaften und neue Website','digital'],
+  ['2021','FORTYSEVEN Baden','Video-Regie bis zur Eröffnung der Therme','digital'],
+  ['2020','Arosa ClassicCar','Reportagen und Fotografie fürs Magazin','event']
+];
+document.getElementById('moreRefs').innerHTML=MORE.map(([y,n,d,k])=>`<div class="r"><span class="y">${y}</span><span class="n">${n}</span><span class="d">${d}</span><span class="dot" style="--c:${SP[k].c}"><i></i>${SP[k].n}</span></div>`).join('');
+
+/* ---------- team ---------- */
+const PEOPLE=[
+  {i:'BP',n:'Bettina Pfiffner',r:'Inhaberin · PR, Events, Online-Marketing',p:'Seit 2010 in der Kommunikation, davon über zehn Jahre Leitung von Corporate Events im In- und Ausland. Energiegeladen, ideenreich und immer mit einem Plan B.',q:['Dipl. PR-Fachfrau mit eidg. Fachausweis','Dipl. Event- und Sponsoringplanerin SWIMAC','CAS Digital Marketing FHNW'],tel:['079 568 54 88','+41795685488'],mail:'bettina@kurcom.ch'},
+  {i:'SH',n:'Simon Huwiler',r:'Inhaber · Strategie, Storytelling, Fotografie',p:'Liebt Kommunikation in Worten und Bildern, klassisch wie digital. Denkt strategisch, schreibt journalistisch und fotografiert leidenschaftlich.',q:['MAS Digital Marketing and Communication Management','MAZ-Diplom Journalismus','Co-Autor «Der perfekte Event»'],tel:['079 707 81 80','+41797078180'],mail:'simon@kurcom.ch'},
+  {i:'MM',n:'Markus Markwalder',r:'Senior Event- und Marketing-Stratege',p:'Ordnet Komplexes und gibt Projekten eine klare Richtung. 15 Jahre Eventerfahrung, unter anderem zehn Jahre Arosa Humorfestival.',q:['OK-Präsident Arosa ClassicCar','BSc Business Administration','Co-Autor «Der perfekte Event»'],mail:'markus@kurcom.ch'}
+];
+document.getElementById('people').innerHTML=PEOPLE.map(m=>`<article class="person">
+  <div class="who"><div class="av" aria-hidden="true">${m.i}</div><div><h3>${m.n}</h3><p>${m.r}</p></div></div>
+  <p>${m.p}</p><ul>${m.q.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="reach">${m.tel?`<a href="tel:${m.tel[1]}">${m.tel[0]}</a>`:''}<a href="mailto:${m.mail}">${m.mail}</a></div>
+</article>`).join('');
+
+/* ---------- misc ---------- */
+document.addEventListener('click',e=>{const a=e.target.closest('.card [data-topic]');if(a)document.getElementById('topic').value=a.dataset.topic});
+const menuBtn=document.getElementById('menuBtn'),links=document.getElementById('links');
+menuBtn.addEventListener('click',()=>{const o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}});
+document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formOk').classList.add('show')});
+document.getElementById('kafiForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('kafiOk').classList.add('show')});
+const dlg=document.getElementById('dlg');
+document.getElementById('whatsNew').addEventListener('click',()=>dlg.showModal());
+document.getElementById('dlgClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
